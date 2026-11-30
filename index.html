@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173f32">
+<meta name="description" content="Acceso a GESPLAN Combustible y Rutómetros · Parque Nacional de Garajonay">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./gesplan-icon-192.png">
+<link rel="apple-touch-icon" href="./gesplan-icon-180.png">
+<title>GESPLAN · Garajonay</title>
+<style>
+:root {color-scheme:light;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f3f7f4;color:#173f32}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:flex;flex-direction:column}
+header{background:#173f32;color:#fff;padding:19px max(22px,env(safe-area-inset-right)) 17px max(22px,env(safe-area-inset-left));font-weight:700;letter-spacing:.02em}
+main{flex:1;display:grid;place-items:center;padding:24px}
+article{max-width:430px;width:100%;background:#fff;border:1px solid #d6e5dc;border-radius:22px;padding:26px 23px;text-align:center;box-shadow:0 12px 30px #173f3210}
+img{height:170px;width:170px;object-fit:contain;display:block;margin:auto auto 15px}
+h1{font-size:23px;margin:6px 0 7px}p{line-height:1.55;color:#405d50;font-size:14px}
+a.primary{display:block;background:#173f32;color:#fff;text-decoration:none;padding:16px;border-radius:12px;font-weight:700;margin:22px 0 9px;min-height:52px}
+a.primary:focus-visible,button:focus-visible{outline:3px solid #8cc4a5;outline-offset:3px}
+small{color:#60776b;display:block;line-height:1.5}
+button{border:1px solid #173f32;background:#fff;color:#173f32;border-radius:10px;padding:11px 15px;font-weight:600;cursor:pointer;margin-top:16px}
+#install{display:none}
+footer{text-align:center;font-size:12px;color:#577464;padding:16px 20px max(16px,env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+<header>GESPLAN · Parque Nacional de Garajonay</header>
+<main><article>
+<img src="./gesplan-icon-512.png" alt="Icono GESPLAN y Parque Nacional de Garajonay" width="170" height="170">
+<h1>GESPLAN Combustible</h1>
+<p>Acceso a tickets, rutómetros y vehículos con tu cuenta autorizada.</p>
+<a class="primary" href="https://script.google.com/macros/s/AKfycbzQr5JW2hHNEkjNepXyO-ZpdXE2pgAfmsxmcLJGNf8FabcjIWgXVQr_zwMIJ6NqOzuhkA/exec" target="_blank" rel="noopener noreferrer">Abrir GESPLAN</a>
+<small>La aplicación operativa se abre en una pestaña del navegador. La autenticación y los datos permanecen en el sistema existente.</small>
+<button id="install" type="button">Instalar acceso GESPLAN</button>
+</article></main>
+<footer>Versión inicial PWA · Requiere conexión para trabajar con tickets</footer>
+<script>
+'use strict';
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt', event => {event.preventDefault();deferredPrompt=event;document.getElementById('install').style.display='inline-block';});
+document.getElementById('install').addEventListener('click',async()=>{if(!deferredPrompt)return;const prompt=deferredPrompt;deferredPrompt=null;document.getElementById('install').style.display='none';await prompt.prompt();});
+</script>
+</body></html>
