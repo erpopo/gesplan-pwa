@@ -31,13 +31,25 @@ footer{text-align:center;font-size:12px;color:#577464;padding:16px 20px max(16px
 <img src="./gesplan-icon-512.png" alt="Icono GESPLAN y Parque Nacional de Garajonay" width="170" height="170">
 <h1>GESPLAN Combustible</h1>
 <p>Acceso a tickets, rutómetros y vehículos con tu cuenta autorizada.</p>
-<a class="primary" href="https://script.google.com/macros/s/AKfycbzQr5JW2hHNEkjNepXyO-ZpdXE2pgAfmsxmcLJGNf8FabcjIWgXVQr_zwMIJ6NqOzuhkA/exec" target="_blank" rel="noopener noreferrer">Abrir GESPLAN</a>
-<small>La aplicación operativa se abre en una pestaña del navegador. La autenticación y los datos permanecen en el sistema existente.</small>
+<form id="acceso" action="https://script.google.com/macros/s/AKfycbzQr5JW2hHNEkjNepXyO-ZpdXE2pgAfmsxmcLJGNf8FabcjIWgXVQr_zwMIJ6NqOzuhkA/exec" method="get" target="_blank" rel="noopener noreferrer">
+<label for="cuenta">Correo de tu cuenta corporativa de Google</label>
+<input id="cuenta" name="authuser" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="usuario@gesplan.es" style="width:100%;padding:12px;border:1px solid #c5d5cb;border-radius:10px;margin:9px 0;font:inherit">
+<label style="display:block;text-align:left;font-size:13px"><input id="recordar" type="checkbox"> Recordar esta cuenta en este dispositivo</label>
+<button class="primary" type="submit" style="width:100%;background:#173f32;color:white;min-height:52px;font:inherit;font-weight:700">Abrir GESPLAN</button>
+</form>
+<small>Selecciona la cuenta de Google autorizada. Si Google te lo solicita, identifícate con esa cuenta. La contraseña de GESPLAN se introduce únicamente en la aplicación operativa.</small>
 <button id="install" type="button">Instalar acceso GESPLAN</button>
 </article></main>
-<footer>Versión inicial PWA · Requiere conexión para trabajar con tickets</footer>
+<footer>Acceso PWA v1.1 · Requiere conexión para trabajar con tickets</footer>
 <script>
 'use strict';
+const cuenta=document.getElementById('cuenta');
+const recordar=document.getElementById('recordar');
+const claveCuenta='gesplan_launcher_cuenta_v1';
+try {const guardada=localStorage.getItem(claveCuenta);if(guardada){cuenta.value=guardada;recordar.checked=true;}}catch(_){}
+recordar.addEventListener('change',()=>{if(!recordar.checked){try{localStorage.removeItem(claveCuenta);}catch(_){}}});
+document.getElementById('acceso').addEventListener('submit',()=>{cuenta.value=cuenta.value.trim().toLowerCase();try{if(recordar.checked)localStorage.setItem(claveCuenta,cuenta.value);else localStorage.removeItem(claveCuenta);}catch(_){}});
+
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt', event => {event.preventDefault();deferredPrompt=event;document.getElementById('install').style.display='inline-block';});
