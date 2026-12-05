@@ -23,6 +23,16 @@ small{color:#60776b;display:block;line-height:1.5}
 button{border:1px solid #173f32;background:#fff;color:#173f32;border-radius:10px;padding:11px 15px;font-weight:600;cursor:pointer;margin-top:16px}
 #install{display:none}
 footer{text-align:center;font-size:12px;color:#577464;padding:16px 20px max(16px,env(safe-area-inset-bottom))}
+/* Presentacion de carga: sin alterar la autenticacion ni la navegacion. */
+.arranque-indicador{display:block;width:30px;height:30px;border:3px solid #d6e5dc;border-top-color:#173f32;border-radius:50%;margin:4px auto 16px;animation:gesplan-arranque .85s linear infinite}
+.arranque-titulo{display:block;font-size:19px;letter-spacing:.035em;margin:4px 0 16px}
+#avisoDirecto:not([hidden]){padding:18px 12px!important;border:0!important}
+@keyframes gesplan-arranque{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.arranque-indicador{animation:none}}
+@supports selector(article:has(#avisoDirecto:not([hidden]))){
+article:has(#avisoDirecto:not([hidden])) > :not(img):not(form){display:none!important}
+#acceso:has(#avisoDirecto:not([hidden])) > :not(#avisoDirecto){display:none!important}
+}
 </style>
 </head>
 <body>
@@ -38,7 +48,8 @@ footer{text-align:center;font-size:12px;color:#577464;padding:16px 20px max(16px
 <label style="display:block;text-align:left;font-size:13px;margin-top:10px"><input id="directo" type="checkbox" disabled> Abrir GESPLAN directamente desde el icono</label>
 <small id="directoAyuda" style="text-align:left;margin-top:5px">Disponible al recordar la cuenta. Puedes cambiarla en cualquier momento.</small>
 <div id="avisoDirecto" hidden style="margin-top:12px;padding:12px;border:1px solid #c5d5cb;border-radius:10px" role="status" aria-live="polite">
-<span>Abriendo GESPLAN con tu cuenta recordada…</span>
+<span class="arranque-indicador" aria-hidden="true"></span>
+<strong class="arranque-titulo">INICIANDO GESPLAN…</strong>
 <button id="cancelarDirecto" type="button" style="margin:8px 0 0;width:100%">Cancelar / cambiar cuenta</button>
 </div>
 <button class="primary" type="submit" style="width:100%;background:#173f32;color:white;min-height:52px;font:inherit;font-weight:700">Abrir GESPLAN</button>
@@ -47,7 +58,7 @@ footer{text-align:center;font-size:12px;color:#577464;padding:16px 20px max(16px
 <button id="install" type="button">Instalar acceso GESPLAN</button>
 <details style="margin-top:16px;text-align:left;font-size:13px;line-height:1.55"><summary style="cursor:pointer;font-weight:600">Instalar en Android, iPhone o iPad</summary><p><strong>Android:</strong> abre esta página en Chrome y utiliza el botón de instalación, si está disponible, o el menú del navegador.</p><p><strong>iPhone / iPad:</strong> abre esta página en Safari, pulsa Compartir, selecciona Añadir a pantalla de inicio y activa Abrir como app web si aparece esa opción. Pulsa Añadir.</p><p>El acceso a GESPLAN requiere conexión y una cuenta Google válida. No se necesita una aplicación de la App Store.</p></details>
 </article></main>
-<footer>Acceso PWA v1.2 · Requiere conexión para trabajar con tickets</footer>
+<footer>Acceso PWA v1.2.1 · Requiere conexión para trabajar con tickets</footer>
 <script>
 'use strict';
 const cuenta=document.getElementById('cuenta');
